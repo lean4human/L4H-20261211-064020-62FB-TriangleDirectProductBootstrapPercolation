@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064020-62FB-TriangleDirectProductBootstrapPercolation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the two-neighbor bootstrap percolation number $m(G\\times K_3,2)$ for every finite connected simple graph $G$ on at least three vertices, where $K_3$ is the complete graph on three vertices.\n\nThe exact-value formula to prove is\n\n$$\nm(G\\times K_3,2) = \\begin{cases}\n2 & \\text{if }G\\text{ contains a cycle of length three or four},\\\\\n3 & \\text{otherwise}.\n\\end{cases}\n$$\n\nA cycle here may have chords.",
+          "title": "Two-neighbor bootstrap percolation in direct products with a triangle",
+          "value": "The criterion determines the least number of initial infections for every graph in the question by testing for cycles of length three or four in the first factor."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意至少有三个顶点的有限连通简单图，$K_3$ 为三顶点完全图。确定直积 $G\\times K_3$ 的二邻居自助渗流数 $m(G\\times K_3,2)$。\n\n待证明的精确公式为\n\n$$\nm(G\\times K_3,2) = \\begin{cases}\n2 & \\text{若 }G\\text{ 含长度为三或四的圈},\\\\\n3 & \\text{其余情形}.\n\\end{cases}\n$$\n\n所说的圈允许有弦。",
+          "title": "与三角形作直积的二邻居自助渗流数",
+          "value": "判据通过检查第一因子是否含长度为三或四的圈，确定了题目范围内每个直积的最小初始感染规模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Jaka Hedžet",
+          "Rebekah Herrman"
+        ],
+        "locator": "Section Six, page nineteen, final sentence of the paragraph on direct products with complete graphs after Problem Five",
+        "path": "README.md",
+        "prior_credit": "The authors posed the exact-value question. The short-cycle criterion was derived in preparing this formalization. Their layer argument in Proposition Three dot Three gives the upper bound of three after exchanging the two factors.",
+        "revision": "85bfd983df8869fd626957e50bb91afab5aada7f",
+        "sha256": "4022eb702f65e7268e810073a71ae1c6f36d7930826f664042521a7813d33d12"
+      },
+      "state": "preparing",
+      "target_digest": "3455f06ff5314c07bd0235510d0aa91438db93937bb8403d9f4736b1a82a4864"
+    }
+  }
 }
