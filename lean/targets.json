@@ -24,6 +24,30 @@
           "value": "判据通过检查第一因子是否含长度为三或四的圈，确定了题目范围内每个直积的最小初始感染规模。"
         }
       },
+      "review": {
+        "boundary_cases": "The order bound includes three vertices. Paths and graphs with leaves remain in the domain. A four-cycle may have chords. Natural-number iteration includes round zero, so the whole vertex set is a valid percolating seed set.",
+        "correspondence": {
+          "conclusion": "The target determines the minimum size of a nonempty percolating set. It is two when either a triangle or a cycle of length four occurs, and three otherwise.",
+          "correspondence": "Relabeling a finite graph preserves adjacency, neighbor counts, cardinalities and cycles. In a finite product the union of all persistent infected sets is the full vertex set exactly when a finite iterate reaches that set.",
+          "definitions": "Page two defines product adjacency on ordered vertex pairs. Page one describes the nonempty initial set and persistent infection. Page three defines neighborhoods, simultaneous rounds and the minimum size of a percolating set.",
+          "hypotheses": "The paragraph takes the first factor to be a connected graph of order at least three. The Lean binder ranges over finite simple graphs on a labeled vertex set and fixes the second factor to the three-vertex complete graph.",
+          "reviewer": "site-review-HRjjoaUZsrrJLYWbDwXhCMvTb6CCxAQTOt1RVe-1Ouk",
+          "scope": "The exact-value expression gives a candidate answer for the full domain of the unnumbered triangle question. The neighboring numbered questions ask for a general lower bound and for the cycle and path exact value. The paper reports its complete-factor formula at threshold two starting at order four.",
+          "source_statement": "The last sentence of the complete-graph paragraph on page nineteen of Section Six independently asks for the exact two-neighbor bootstrap percolation number for the direct product with a triangle."
+        },
+        "dependencies": "Mathlib supplies the finite types, simple graphs, finite sets and natural-number infimum. Natural-number recursion starts at the initial set and applies one simultaneous update at each successor. The paper defines the process and its layer proposition supplies the auxiliary upper bound.",
+        "domains": "The first factor is an arbitrary finite connected simple graph on at least three vertices and the second is the triangle. Initial infections are finite subsets of the product vertices, counted by their natural-number cardinalities.",
+        "evidence": {
+          "audit_sha256": "4acb37fcee77b78b08c1933274958b2f54655bb5ffd70953172579fcccaa1670",
+          "owner_pull_request": 2,
+          "proposal_sha256": "ce7fba25fbf6676f8da4f5e8770b7a095bafd9cdf354b1e0fdc0b2e4fa402dba"
+        },
+        "nonvacuity": "The product has at least nine vertices. Seeding the whole set witnesses nonemptiness of the set minimized over. A three-vertex path has neither short cycle. A triangle and a chordless square provide examples in the other branch.",
+        "preparer": "site-publication-bdce9aecef619c063481d5e7d5d83e76543a9cc1",
+        "reviewer": "site-review-HRjjoaUZsrrJLYWbDwXhCMvTb6CCxAQTOt1RVe-1Ouk",
+        "source_sha256": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d",
+        "target_digest": "28fe19eddfb4aaccc1e8bc602c4e9571990afae845e5dbabb2ba526a2b0363f8"
+      },
       "source": {
         "authors": [
           "Boštjan Brešar",
@@ -36,7 +60,7 @@
         "revision": "bdce9aecef619c063481d5e7d5d83e76543a9cc1",
         "sha256": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28fe19eddfb4aaccc1e8bc602c4e9571990afae845e5dbabb2ba526a2b0363f8"
     }
   }
