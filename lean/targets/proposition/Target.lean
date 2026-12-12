@@ -9,7 +9,9 @@ def wishpool_target_prop : Prop := by
           2 ≤ (infected.filter fun w => G.Adj v.1 w.1 ∧ v.2 ≠ w.2).card)
       let minimum := sInf {k : ℕ | ∃ initial : Finset (Fin n × Fin 3),
         initial.Nonempty ∧ initial.card = k ∧
-          ∃ t : ℕ, Function.iterate step t initial = Finset.univ}
+          ∃ t : ℕ,
+            Nat.rec (motive := fun _ => Finset (Fin n × Fin 3))
+              initial (fun _ infected => step infected) t = Finset.univ}
       let hasTriangle :=
         ∃ a b c : Fin n, G.Adj a b ∧ G.Adj b c ∧ G.Adj c a
       let hasFourCycle :=

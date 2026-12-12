@@ -31,6 +31,31 @@ $$
 
 The number $m(H,2)$ is the least size of an initial set that infects all of $V(H)$ after finitely many rounds.
 
+## Source attribution
+
+Authors: Boštjan Brešar, Jaka Hedžet, Rebekah Herrman
+
+Location: Section Six, page nineteen, final sentence of the paragraph on direct products with complete graphs after Problem Five
+
+The authors posed the exact-value question. The short-cycle criterion was derived in preparing this formalization. Their layer argument in Proposition Three dot Three gives the upper bound of three after exchanging the two factors.
+
+Previous manuscript commit: `85bfd983df8869fd626957e50bb91afab5aada7f`
+
+## 中文题面
+
+设 $G$ 为任意至少有三个顶点的有限连通简单图，$K_3$ 为三顶点完全图。确定直积 $G\times K_3$ 的二邻居自助渗流数 $m(G\times K_3,2)$。
+
+待证明的精确公式为
+
+$$
+m(G\times K_3,2) = \begin{cases}
+2 & \text{若 }G\text{ 含长度为三或四的圈},\\
+3 & \text{其余情形}.
+\end{cases}
+$$
+
+所说的圈允许有弦。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
