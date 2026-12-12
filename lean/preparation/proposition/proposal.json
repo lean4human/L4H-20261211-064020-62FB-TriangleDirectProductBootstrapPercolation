@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine the two-neighbor bootstrap percolation number $m(G\\times K_3,2)$ for every finite connected simple graph $G$ on at least three vertices, where $K_3$ is the complete graph on three vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 3 ≤ n → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The direct product has vertex set $V(G)\\times V(K_3)$. Two vertices $(u,i)$ and $(v,j)$ are adjacent precisely when $uv\\in E(G)$ and $i\\ne j$.",
+      "id": "direct-product",
+      "lean_fragment": "      let step : Finset (Fin n × Fin 3) → Finset (Fin n × Fin 3) := fun infected =>\n        infected ∪ ((Finset.univ : Finset (Fin n × Fin 3)).filter fun v =>\n          2 ≤ (infected.filter fun w => G.Adj v.1 w.1 ∧ v.2 ≠ w.2).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite nonempty graph $H$, start from a nonempty infected set $A_0\\subseteq V(H)$. Write $N_H(v)$ for the set of neighbors of $v$. In round $t+1$ the infected set is\n\n$$\nA_{t+1}=A_t\\cup\\{v\\in V(H)\\mid \\lvert N_H(v)\\cap A_t\\rvert\\ge 2\\}.\n$$",
+      "id": "synchronous-infection",
+      "lean_fragment": "      let step : Finset (Fin n × Fin 3) → Finset (Fin n × Fin 3) := fun infected =>\n        infected ∪ ((Finset.univ : Finset (Fin n × Fin 3)).filter fun v =>\n          2 ≤ (infected.filter fun w => G.Adj v.1 w.1 ∧ v.2 ≠ w.2).card)\n      let minimum := sInf {k : ℕ | ∃ initial : Finset (Fin n × Fin 3),\n        initial.Nonempty ∧ initial.card = k ∧\n          ∃ t : ℕ,\n            Nat.rec (motive := fun _ => Finset (Fin n × Fin 3))\n              initial (fun _ infected => step infected) t = Finset.univ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $m(H,2)$ is the least size of an initial set that infects all of $V(H)$ after finitely many rounds.",
+      "id": "percolation-number",
+      "lean_fragment": "      let minimum := sInf {k : ℕ | ∃ initial : Finset (Fin n × Fin 3),\n        initial.Nonempty ∧ initial.card = k ∧\n          ∃ t : ℕ,\n            Nat.rec (motive := fun _ => Finset (Fin n × Fin 3))\n              initial (fun _ infected => step infected) t = Finset.univ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact-value formula to prove is\n\n$$\nm(G\\times K_3,2) = \\begin{cases}\n2 & \\text{if }G\\text{ contains a cycle of length three or four},\\\\\n3 & \\text{otherwise}.\n\\end{cases}\n$$\n\nA cycle here may have chords.",
+      "id": "short-cycle-exact-value",
+      "lean_fragment": "      let hasTriangle :=\n        ∃ a b c : Fin n, G.Adj a b ∧ G.Adj b c ∧ G.Adj c a\n      let hasFourCycle :=\n        ∃ a b c d : Fin n,\n          a ≠ c ∧ b ≠ d ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a\n      minimum = (if hasTriangle ∨ hasFourCycle then 2 else 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bdce9aecef619c063481d5e7d5d83e76543a9cc1",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the minimum number of seeds for every graph in the stated domain. A cycle of length three or four in the first factor gives a minimum of two. Every other graph in the domain has a minimum of three.",
+      "credit": "Boštjan Brešar, Jaka Hedžet and Rebekah Herrman posed the question in their preprint. Their layer argument in Proposition Three dot Three supplies the upper bound of three after exchanging the two factors. The short-cycle criterion was derived during preparation of this formalization.",
+      "motivation": "The paper asks how many initially infected vertices are needed in a direct product with a triangle. The triangle is the first complete factor below the order covered by the reported two-neighbor formula.",
+      "statement": "Determine the two-neighbor bootstrap percolation number $m(G\\times K_3,2)$ for every finite connected simple graph $G$ on at least three vertices, where $K_3$ is the complete graph on three vertices.\n\nThe exact-value formula to prove is\n\n$$\nm(G\\times K_3,2) = \\begin{cases}\n2 & \\text{if }G\\text{ contains a cycle of length three or four},\\\\\n3 & \\text{otherwise}.\n\\end{cases}\n$$\n\nA cycle here may have chords.",
+      "title": "Two-neighbor bootstrap percolation in direct products with a triangle"
+    },
+    "zh": {
+      "contribution": "目标给出题目范围内每个图的最小种子数。第一因子若包含长度为三或四的圈，最小值为二，其余情形为三。",
+      "credit": "Boštjan Brešar、Jaka Hedžet 和 Rebekah Herrman 在预印本中提出了这个定值问题。交换直积因子后，他们在命题三点三中给出的整层传播论证得到上界三。精确的短圈判据来自本次形式化准备时的推导。",
+      "motivation": "原论文询问一般连通图与三角形做直积时最少需要多少个初始感染顶点。对两个邻点的感染阈值，三角形的阶数恰好低于文中初步公式覆盖的范围。",
+      "statement": "设 $G$ 为任意至少有三个顶点的有限连通简单图，$K_3$ 为三顶点完全图。确定直积 $G\\times K_3$ 的二邻居自助渗流数 $m(G\\times K_3,2)$。\n\n待证明的精确公式为\n\n$$\nm(G\\times K_3,2) = \\begin{cases}\n2 & \\text{若 }G\\text{ 含长度为三或四的圈},\\\\\n3 & \\text{其余情形}.\n\\end{cases}\n$$\n\n所说的圈允许有弦。",
+      "title": "与三角形作直积的二邻居自助渗流数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064020-62FB-TriangleDirectProductBootstrapPercolation",
+  "review_scope": {
+    "boundary_cases": "The order bound includes three vertices. Paths and graphs with leaves remain in the domain. A four-cycle may have chords. Natural-number iteration includes round zero, so the whole vertex set is a valid percolating seed set.",
+    "correspondence": {
+      "conclusion": "The target determines the minimum size of a nonempty percolating set. It is two when either a triangle or a cycle of length four occurs, and three otherwise.",
+      "correspondence": "Relabeling a finite graph preserves adjacency, neighbor counts, cardinalities and cycles. In a finite product the union of all persistent infected sets is the full vertex set exactly when a finite iterate reaches that set.",
+      "definitions": "Page two defines product adjacency on ordered vertex pairs. Page one describes the nonempty initial set and persistent infection. Page three defines neighborhoods, simultaneous rounds and the minimum size of a percolating set.",
+      "hypotheses": "The paragraph takes the first factor to be a connected graph of order at least three. The Lean binder ranges over finite simple graphs on a labeled vertex set and fixes the second factor to the three-vertex complete graph.",
+      "reviewer": "site-review-HRjjoaUZsrrJLYWbDwXhCMvTb6CCxAQTOt1RVe-1Ouk",
+      "scope": "The exact-value expression gives a candidate answer for the full domain of the unnumbered triangle question. The neighboring numbered questions ask for a general lower bound and for the cycle and path exact value. The paper reports its complete-factor formula at threshold two starting at order four.",
+      "source_statement": "The last sentence of the complete-graph paragraph on page nineteen of Section Six independently asks for the exact two-neighbor bootstrap percolation number for the direct product with a triangle."
+    },
+    "dependencies": "Mathlib supplies the finite types, simple graphs, finite sets and natural-number infimum. Natural-number recursion starts at the initial set and applies one simultaneous update at each successor. The paper defines the process and its layer proposition supplies the auxiliary upper bound.",
+    "domains": "The first factor is an arbitrary finite connected simple graph on at least three vertices and the second is the triangle. Initial infections are finite subsets of the product vertices, counted by their natural-number cardinalities.",
+    "nonvacuity": "The product has at least nine vertices. Seeding the whole set witnesses nonemptiness of the set minimized over. A three-vertex path has neither short cycle. A triangle and a chordless square provide examples in the other branch.",
+    "preparer": "site-publication-bdce9aecef619c063481d5e7d5d83e76543a9cc1",
+    "reviewer": "site-review-HRjjoaUZsrrJLYWbDwXhCMvTb6CCxAQTOt1RVe-1Ouk",
+    "source_sha256": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d",
+    "target_digest": "28fe19eddfb4aaccc1e8bc602c4e9571990afae845e5dbabb2ba526a2b0363f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boštjan Brešar",
+      "Jaka Hedžet",
+      "Rebekah Herrman"
+    ],
+    "locator": "Section Six, page nineteen, final sentence of the paragraph on direct products with complete graphs after Problem Five",
+    "path": "README.md",
+    "prior_credit": "The authors posed the exact-value question. The short-cycle criterion was derived in preparing this formalization. Their layer argument in Proposition Three dot Three gives the upper bound of three after exchanging the two factors.",
+    "revision": "bdce9aecef619c063481d5e7d5d83e76543a9cc1",
+    "sha256": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d"
+  },
+  "source_digest": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d",
+  "sources": {
+    "README.md": {
+      "sha256": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 3 ≤ n → G.Connected →\n      let step : Finset (Fin n × Fin 3) → Finset (Fin n × Fin 3) := fun infected =>\n        infected ∪ ((Finset.univ : Finset (Fin n × Fin 3)).filter fun v =>\n          2 ≤ (infected.filter fun w => G.Adj v.1 w.1 ∧ v.2 ≠ w.2).card)\n      let minimum := sInf {k : ℕ | ∃ initial : Finset (Fin n × Fin 3),\n        initial.Nonempty ∧ initial.card = k ∧\n          ∃ t : ℕ,\n            Nat.rec (motive := fun _ => Finset (Fin n × Fin 3))\n              initial (fun _ infected => step infected) t = Finset.univ}\n      let hasTriangle :=\n        ∃ a b c : Fin n, G.Adj a b ∧ G.Adj b c ∧ G.Adj c a\n      let hasFourCycle :=\n        ∃ a b c d : Fin n,\n          a ≠ c ∧ b ≠ d ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a\n      minimum = (if hasTriangle ∨ hasFourCycle then 2 else 3)\n",
+    "state": "preparing",
+    "target_digest": "28fe19eddfb4aaccc1e8bc602c4e9571990afae845e5dbabb2ba526a2b0363f8"
+  },
+  "target_id": "proposition"
+}

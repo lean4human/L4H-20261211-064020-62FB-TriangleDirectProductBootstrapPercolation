@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order three is included. Trees, bipartite graphs, and first factors having leaves are allowed whenever they meet the stated hypotheses.",
+      "clause": "graph-domain",
+      "conclusion": "For each permitted first factor individually, the target gives the exact seed number for its product with the same three-vertex complete graph.",
+      "definitions": "The finite type indexed by the order represents exactly that many vertices. Simple graph adjacency is symmetric and loopless.",
+      "dependencies": "The graph labeling is an isomorphism, so it preserves the finite-set process along with the cycle predicates used in the result.",
+      "hypotheses": "The lower order bound and connectedness are both on the first factor. The domain allows all minimum degrees and both bipartite and nonbipartite first factors consistent with those hypotheses.",
+      "nonvacuity": "Both the three-vertex path and the triangle are connected simple graphs of the minimum allowed order.",
+      "quantifiers": "A natural number and a simple graph on that many labeled vertices are universally quantified. Every finite graph of the stated order admits such a labeling.",
+      "scope_and_credit": "The connected graph of order at least three comes from the context of the unnumbered question posed by Brešar, Hedžet and Herrman on page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Matching either coordinate forbids adjacency. Two colors at the same first coordinate are never adjacent.",
+      "clause": "direct-product",
+      "conclusion": "Filtering the previously infected finite set by this conjunction counts precisely the already infected neighbors in the direct product.",
+      "definitions": "A product neighbor satisfies both first-coordinate adjacency and inequality of the two colors. Inequality is exactly adjacency in a complete simple graph of order three.",
+      "dependencies": "The neighbor filter uses only first-factor adjacency and complete-graph inequality. A finite set counts each matching vertex once.",
+      "hypotheses": "The first coordinate uses simple graph adjacency, which is loopless. The second coordinates range over all three colors.",
+      "nonvacuity": "Every connected first factor in the domain has an edge. Two vertices above the endpoints are adjacent whenever their colors differ.",
+      "quantifiers": "Product adjacency is tested for each candidate vertex and each member of the previously infected set. Each is a pair consisting of a vertex and a triangle color.",
+      "scope_and_credit": "The two-factor conjunction is the paper’s definition of direct product on page two. The three-color notation specializes it to the authors’ page nineteen question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with exactly two infected neighbors is infected. One infected neighbor is insufficient. The identity iterate is the initial infected set.",
+      "clause": "synchronous-infection",
+      "conclusion": "The target’s step has the stated simultaneous update and its finite iterates produce the successive infected sets.",
+      "definitions": "Each step retains the current infected set and adjoins all vertices having at least two distinct current infected neighbors. Newly infected vertices affect the next round.",
+      "dependencies": "The union retains infections and the filter reads only the preceding round. The recursor returns the given initial set at zero and applies the same step to the preceding infected set at each successor.",
+      "hypotheses": "In the percolation definition an initial set is nonempty. The threshold is two and the neighbor test uses the direct product from the previous clause.",
+      "nonvacuity": "Two different colors above one endpoint of an edge can infect a vertex with the third color above the other endpoint.",
+      "quantifiers": "The same step applies to every current infected set. It tests every product vertex against that set and iterates over natural-number rounds.",
+      "scope_and_credit": "Page one states nonempty seeds and permanent infection. Page three gives the simultaneous rule, specialized here to the threshold specified on page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Round zero is allowed. The entire nonempty product is saturated at round zero. In the problem domain a single seed cannot trigger any further infection.",
+      "clause": "percolation-number",
+      "conclusion": "The infimum of the witnessed natural cardinalities is their least element. This is exactly the minimum seed size requested by the paper.",
+      "definitions": "Natural-number recursion returns the initial set at time zero and applies the update at each successor. Saturation at some finite time is equivalent to full union of the rounds because the sets increase and the graph has finitely many vertices.",
+      "dependencies": "Natural numbers are well ordered, so the nonempty set of attainable seed sizes has a minimum. Finiteness of the product supplies a common finite round once every vertex is eventually infected.",
+      "hypotheses": "The product has a nonempty finite vertex set. Eligible seeds have positive cardinality and are evaluated using the fixed two-neighbor step.",
+      "nonvacuity": "The cardinality of the full product belongs to the set being minimized, so the infimum always has a witness.",
+      "quantifiers": "The set being minimized over consists of natural sizes witnessed by a nonempty initial finite set that saturates the graph at some natural-number time.",
+      "scope_and_credit": "The definition is from pages one and three of the paper. Both branches of the proposed exact-value answer use the same minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A triangle, a chordless square, and a square with a chord all satisfy the short-cycle condition. A three-vertex path falls into the other branch.",
+      "clause": "short-cycle-exact-value",
+      "conclusion": "The equality gives two when at least one of the cycles exists and three when both are absent. In each branch the value is attainable and bounds all percolating seed sizes below, because it is the minimum of a nonempty set of attainable sizes.",
+      "definitions": "A triangle has three pairwise distinct vertices because each pair is adjacent. A four-cycle has four adjacent consecutive pairs, and the two opposite inequalities give full distinctness.",
+      "dependencies": "The paper’s layer proposition gives the upper bound of three after swapping factors. The preparation notes give two-seed propagation in the short-cycle case and a two-seed obstruction in the other case.",
+      "hypotheses": "The formula uses the outer order and connectedness restrictions. It tests for the existence of cycles as subgraphs, allowing chords.",
+      "nonvacuity": "Both outcomes occur within the domain. The preparation notes give the two-seed constructions and a proper stable-set obstruction for the respective cases.",
+      "quantifiers": "For each graph admitted by the universal binder, the cycle tests are existential over its vertices. Their disjunction governs both branches of a single natural-number equality.",
+      "scope_and_credit": "The original authors posed the exact-value question on page nineteen. The short-cycle criterion was derived in preparation. The fixed TrureTuring result treats the distinct numbered cycle and path problem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce7fba25fbf6676f8da4f5e8770b7a095bafd9cdf354b1e0fdc0b2e4fa402dba",
+  "repository": "lean4human/L4H-20261211-064020-62FB-TriangleDirectProductBootstrapPercolation",
+  "reviewer_operation": "site-review-HRjjoaUZsrrJLYWbDwXhCMvTb6CCxAQTOt1RVe-1Ouk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of the complete-graph paragraph on page nineteen asks for the exact two-neighbor percolation number for the product with a triangle. The opening sentence of the same paragraph supplies the connected first factor of order at least three. Pages one through three define persistent infection, product adjacency, simultaneous rounds and the seed minimum. The five audited clauses cover the universal graph domain and the definition and value of the minimum in both branches. Natural-number recursion preserves every round of the frozen process from the same initial set. The authors posed the question and their layer result supplies the upper bound of three after exchanging factors. The full two-branch criterion comes from the formalization preparation.",
+  "source_digest": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d",
+  "target_id": "proposition"
+}
