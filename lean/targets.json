@@ -33,11 +33,11 @@
         "locator": "Section Six, page nineteen, final sentence of the paragraph on direct products with complete graphs after Problem Five",
         "path": "README.md",
         "prior_credit": "The authors posed the exact-value question. The short-cycle criterion was derived in preparing this formalization. Their layer argument in Proposition Three dot Three gives the upper bound of three after exchanging the two factors.",
-        "revision": "85bfd983df8869fd626957e50bb91afab5aada7f",
-        "sha256": "4022eb702f65e7268e810073a71ae1c6f36d7930826f664042521a7813d33d12"
+        "revision": "bdce9aecef619c063481d5e7d5d83e76543a9cc1",
+        "sha256": "a3c4fae95eacde0857c3c4fa6d3ab1bc2f5c0eb7b9c2b11a1bc1020f0133608d"
       },
       "state": "preparing",
-      "target_digest": "3455f06ff5314c07bd0235510d0aa91438db93937bb8403d9f4736b1a82a4864"
+      "target_digest": "28fe19eddfb4aaccc1e8bc602c4e9571990afae845e5dbabb2ba526a2b0363f8"
     }
   }
 }
